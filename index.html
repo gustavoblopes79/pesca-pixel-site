@@ -29,7 +29,7 @@ a{color:var(--ouro)}
 /* ---------- céu e placa ---------- */
 .topo{position:relative;background:#2c3f52}
 .cena{width:100%;height:auto;aspect-ratio:480/270;max-height:92vh;min-height:430px;object-fit:cover;object-position:14% 100%}
-.placa{position:absolute;left:50%;top:0;width:min(940px,90vw);transform:translateX(-50%)}
+.placa{position:absolute;left:50%;top:0;width:min(940px,100vw - 340px);transform:translateX(-50%)}
 .placa .cordas{position:absolute;inset:-60vh 0 auto 0;height:60vh;pointer-events:none}
 .placa .cordas::before,.placa .cordas::after{content:"";position:absolute;bottom:0;width:max(3px,.3vw);height:100%;background:#d8c08a}
 .placa .cordas::before{left:14.4%}.placa .cordas::after{right:14.2%}
@@ -93,7 +93,8 @@ main{position:relative}
   .lugar,.lugar:nth-child(even){grid-template-columns:1fr;gap:20px;margin:52px 0}
   .lugar:nth-child(even) .foto{order:0}
   .lingua{top:10px;right:10px}
-  .placa img{margin-top:58px}
+  .placa{width:90vw}
+  .placa img{margin-top:72px}
 }
 </style>
 </head>
