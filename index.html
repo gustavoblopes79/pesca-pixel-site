@@ -315,7 +315,7 @@ const TEXTOS = {
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ abre(false); btn.focus(); } });
   aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();linha();},120);});
 
-  /* A linha de pesca: sai da boia da placa e desce pela página; a boia acompanha a rolagem. */
+  /* A linha de pesca: sai da ponta da placa e desce até a boia, na água da cena do topo. */
   const linhaEl=document.querySelector('.linha'), boia=document.querySelector('.boia'), placa=document.querySelector('.placa img');
   const bg=boia.getContext('2d');
   [['....##....'],['...#..#...'],['..#RRRR#..'],['.#RRWRRR#.'],['.#RRRRRR#.'],['.#WWWWWW#.'],['.#WWWWWW#.'],['..#WWWW#..'],['...####...'],['....##....'],['....##....'],['..........']]
@@ -327,12 +327,13 @@ const TEXTOS = {
     const r=placa.getBoundingClientRect(), topo=r.bottom+scrollY-1;
     const col=document.querySelector('.abertura').getBoundingClientRect();
     const x=Math.min(document.documentElement.clientWidth-12, Math.max(r.left+r.width*0.921, col.right+18))+scrollX;
-    const fim=document.querySelector('.fundo').offsetTop+20;
-    const y=Math.min(fim, Math.max(topo, scrollY+innerHeight*0.62));
+    /* a boia é só um detalhe do topo: fica parada na água da cena, não acompanha a rolagem */
+    const cena=document.querySelector('.cena').getBoundingClientRect();
+    const y=Math.max(topo+24, cena.bottom+scrollY-cena.height*0.12);
     linhaEl.style.left=x+'px'; linhaEl.style.top=topo+'px'; linhaEl.style.height=Math.max(0,y-topo)+'px';
     boia.style.left=x+'px'; boia.style.top=(y-2)+'px';
   }
-  addEventListener('scroll',linha,{passive:true}); addEventListener('load',linha); linha();
+  addEventListener('load',linha); linha();
 })();
 </script>
 </body>
