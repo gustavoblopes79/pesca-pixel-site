@@ -41,10 +41,6 @@ a{color:var(--ouro)}
 .lingua li button{width:100%;justify-content:flex-start}
 .lingua li button[aria-current="true"]{background:var(--madeira-luz)}
 
-@media (prefers-reduced-motion:no-preference){
-  .placa{animation:cai 1.1s cubic-bezier(.3,1.4,.5,1) .15s both}
-  @keyframes cai{from{transform:translate(-50%,-110%)}to{transform:translate(-50%,0)}}
-}
 
 /* ---------- botões de madeira (como os do jogo) ---------- */
 .botoes{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 0}
@@ -86,7 +82,7 @@ main{position:relative}
 /* ---------- a linha de pesca ---------- */
 .linha{position:absolute;top:0;width:2px;background:var(--linha);opacity:.75;pointer-events:none;z-index:1}
 .boia{position:absolute;width:20px;height:24px;margin-left:-9px;pointer-events:none;z-index:2;image-rendering:pixelated}
-@media (max-width:1099px){.linha,.boia{display:none}}
+
 
 @media (max-width:720px){
   body{font-size:17px}
@@ -101,10 +97,10 @@ main{position:relative}
 <body>
 
 <header class="topo">
-  <img class="cena px-img" src="img/heroi.png" data-i18n-alt="alt_cena" alt="">
+  <img class="cena px-img" fetchpriority="high" src="img/heroi.png" data-i18n-alt="alt_cena" alt="">
   <div class="placa">
     <div class="cordas"></div>
-    <img src="img/placa.png" alt="Pesca Pixel" width="1280" height="258">
+    <img src="img/placa.png" alt="Pesca Pixel" width="1280" height="258" fetchpriority="high">
   </div>
   <div class="lingua">
     <button class="botao pequeno" id="btn-lingua" aria-haspopup="true" aria-expanded="false"><span data-px="t" data-s="2" data-i18n="nome_lingua">Português</span></button>
@@ -327,7 +323,10 @@ const TEXTOS = {
       bg.fillStyle=c==='#'?'#3a1c12':c==='R'?'#d8392f':'#f7efe2'; bg.fillRect(x,y,1,1);} });
   boia.style.width='20px'; boia.style.height='24px';
   function linha(){
-    const r=placa.getBoundingClientRect(), x=r.left+scrollX+r.width*0.921, topo=r.bottom+scrollY-1;
+    /* a linha sai da ponta direita da placa; se ali ela cruzaria os textos, desce pela margem da direita */
+    const r=placa.getBoundingClientRect(), topo=r.bottom+scrollY-1;
+    const col=document.querySelector('.abertura').getBoundingClientRect();
+    const x=Math.min(document.documentElement.clientWidth-12, Math.max(r.left+r.width*0.921, col.right+18))+scrollX;
     const fim=document.querySelector('.fundo').offsetTop+20;
     const y=Math.min(fim, Math.max(topo, scrollY+innerHeight*0.62));
     linhaEl.style.left=x+'px'; linhaEl.style.top=topo+'px'; linhaEl.style.height=Math.max(0,y-topo)+'px';
