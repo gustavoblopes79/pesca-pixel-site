@@ -79,9 +79,6 @@ main{position:relative}
 .fundo .botao{color:var(--creme)}
 .rodape{margin-top:48px;padding-top:20px;border-top:3px dashed var(--areia-escura);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
 
-/* ---------- a linha de pesca ---------- */
-.linha{position:absolute;top:0;width:2px;background:var(--linha);opacity:.75;pointer-events:none;z-index:1}
-.boia{position:absolute;width:20px;height:24px;margin-left:-9px;pointer-events:none;z-index:2;image-rendering:pixelated}
 
 
 @media (max-width:720px){
@@ -100,7 +97,7 @@ main{position:relative}
   <img class="cena px-img" fetchpriority="high" src="img/heroi.png" data-i18n-alt="alt_cena" alt="">
   <div class="placa">
     <div class="cordas"></div>
-    <img src="img/placa.png" alt="Pesca Pixel" width="1280" height="258" fetchpriority="high">
+    <img src="img/placa.png" alt="Pesca Pixel" width="1280" height="330" fetchpriority="high">
   </div>
   <div class="lingua">
     <button class="botao pequeno" id="btn-lingua" aria-haspopup="true" aria-expanded="false"><span data-px="t" data-s="2" data-i18n="nome_lingua">Português</span></button>
@@ -160,8 +157,6 @@ main{position:relative}
   </section>
 </main>
 
-<div class="linha" aria-hidden="true"></div>
-<canvas class="boia" width="10" height="12" aria-hidden="true"></canvas>
 
 <script src="fonte.js"></script>
 <script>
@@ -313,27 +308,8 @@ const TEXTOS = {
   menu.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; try{localStorage.setItem('lingua',b.dataset.lg);}catch(_){} aplica(b.dataset.lg); abre(false); btn.focus(); });
   document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.lingua')) abre(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ abre(false); btn.focus(); } });
-  aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();linha();},120);});
+  aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();},120);});
 
-  /* A linha de pesca: sai da ponta da placa e desce até a boia, na água da cena do topo. */
-  const linhaEl=document.querySelector('.linha'), boia=document.querySelector('.boia'), placa=document.querySelector('.placa img');
-  const bg=boia.getContext('2d');
-  [['....##....'],['...#..#...'],['..#RRRR#..'],['.#RRWRRR#.'],['.#RRRRRR#.'],['.#WWWWWW#.'],['.#WWWWWW#.'],['..#WWWW#..'],['...####...'],['....##....'],['....##....'],['..........']]
-    .forEach(([r],y)=>{ for(let x=0;x<r.length;x++){ const c=r[x]; if(c==='.')continue;
-      bg.fillStyle=c==='#'?'#3a1c12':c==='R'?'#d8392f':'#f7efe2'; bg.fillRect(x,y,1,1);} });
-  boia.style.width='20px'; boia.style.height='24px';
-  function linha(){
-    /* a linha sai da ponta direita da placa; se ali ela cruzaria os textos, desce pela margem da direita */
-    const r=placa.getBoundingClientRect(), topo=r.bottom+scrollY-1;
-    const col=document.querySelector('.abertura').getBoundingClientRect();
-    const x=Math.min(document.documentElement.clientWidth-12, Math.max(r.left+r.width*0.921, col.right+18))+scrollX;
-    /* a boia é só um detalhe do topo: fica parada na água da cena, não acompanha a rolagem */
-    const cena=document.querySelector('.cena').getBoundingClientRect();
-    const y=Math.max(topo+24, cena.bottom+scrollY-cena.height*0.12);
-    linhaEl.style.left=x+'px'; linhaEl.style.top=topo+'px'; linhaEl.style.height=Math.max(0,y-topo)+'px';
-    boia.style.left=x+'px'; boia.style.top=(y-2)+'px';
-  }
-  addEventListener('load',linha); linha();
 })();
 </script>
 </body>
