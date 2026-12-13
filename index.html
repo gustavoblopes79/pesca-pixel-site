@@ -3,40 +3,337 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pesca Pixel</title>
-<meta name="description" content="Pesca Pixel: onde baixar, suporte e política de privacidade.">
+<title>Pesca Pixel: jogo de pesca aconchegante em pixel art</title>
+<meta name="description" content="Pesca Pixel é um jogo de pesca aconchegante em pixel art para iPhone, iPad, Android e PC. Compra única, sem anúncios, funciona sem internet.">
+<link rel="icon" href="img/icone.png">
 <style>
-:root { --bg: #f4ead5; --fg: #3b2a1a; --dim: #7a6247; --card: #fffaf0; --line: #d8c39d; --acc: #2f6f8f; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1d2430; --fg: #f1e6cf; --dim: #b9a888; --card: #283142; --line: #3d4a60; --acc: #8cc8e6; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: 1px; }
-h2 { font-size: 22px; margin: 36px 0 8px; padding-top: 8px; border-top: 2px dashed var(--line); }
-p.data, footer { color: var(--dim); font-size: 15px; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-nav.lojas a { font-weight: 600; padding: 10px 16px; }
-nav a { padding: 6px 12px; border: 2px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--fg); background: var(--card); }
-a { color: var(--acc); }
-li { margin: 6px 0; }
-.card { background: var(--card); border: 2px solid var(--line); border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+:root{
+  --ceu:#8b6a86; --brasa:#e2916a;
+  --agua:#1c3f5b; --agua2:#18364d; --funda:#132a3b; --abismo:#0f1f2c;
+  --madeira:#94592f; --madeira-luz:#b8743f; --madeira-escura:#4a2a17;
+  --creme:#fdf0d5; --ouro:#f2c55c; --areia:#d9b98a; --areia-escura:#b8946a;
+  --linha:#e9dcc0;
+}
+*{box-sizing:border-box}
+html{background:var(--abismo)}
+body{margin:0;color:var(--creme);font:18px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  background:var(--abismo);overflow-x:hidden}
+main{background:linear-gradient(var(--agua) 0, var(--agua2) 500px, var(--funda) 1500px, var(--abismo) 100%)}
+img{display:block}
+.px-img{image-rendering:pixelated;image-rendering:crisp-edges}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+canvas.px{display:block;image-rendering:pixelated}
+a{color:var(--ouro)}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+
+/* ---------- céu e placa ---------- */
+.topo{position:relative;background:#2c3f52}
+.cena{width:100%;height:auto;aspect-ratio:480/270;max-height:92vh;min-height:430px;object-fit:cover;object-position:14% 100%}
+.placa{position:absolute;left:50%;top:0;width:min(940px,90vw);transform:translateX(-50%)}
+.placa .cordas{position:absolute;inset:-60vh 0 auto 0;height:60vh;pointer-events:none}
+.placa .cordas::before,.placa .cordas::after{content:"";position:absolute;bottom:0;width:max(3px,.3vw);height:100%;background:#d8c08a}
+.placa .cordas::before{left:14.4%}.placa .cordas::after{right:14.2%}
+.placa img{width:100%;height:auto;margin-top:clamp(10px,1.4vw,20px)}
+.lingua{position:absolute;right:16px;top:14px;z-index:3}
+.lingua button{font:inherit;cursor:pointer}
+.lingua ul{list-style:none;margin:6px 0 0;padding:6px;position:absolute;right:0;background:var(--madeira-escura);border:3px solid #2e190c;display:grid;gap:6px}
+.lingua ul[hidden]{display:none}
+.lingua li button{width:100%;justify-content:flex-start}
+.lingua li button[aria-current="true"]{background:var(--madeira-luz)}
+
+@media (prefers-reduced-motion:no-preference){
+  .placa{animation:cai 1.1s cubic-bezier(.3,1.4,.5,1) .15s both}
+  @keyframes cai{from{transform:translate(-50%,-110%)}to{transform:translate(-50%,0)}}
+}
+
+/* ---------- botões de madeira (como os do jogo) ---------- */
+.botoes{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 0}
+.botao{display:inline-flex;align-items:center;gap:12px;padding:12px 18px 14px;text-decoration:none;color:var(--creme);
+  background:var(--madeira);border:3px solid var(--madeira-escura);
+  box-shadow:inset 3px 3px 0 var(--madeira-luz),inset -3px -3px 0 #6e3f20,0 4px 0 var(--madeira-escura)}
+.botao:hover{background:var(--madeira-luz)}
+.botao:active{transform:translateY(3px);box-shadow:inset 3px 3px 0 var(--madeira-luz),inset -3px -3px 0 #6e3f20,0 1px 0 var(--madeira-escura)}
+.botao small{display:block}
+.botao.pequeno{padding:6px 12px 8px}
+
+/* ---------- conteúdo ---------- */
+main{position:relative}
+.coluna{width:min(720px,100% - 40px);margin:0 auto}
+.abertura{padding:56px 0 24px}
+.abertura .fatos{margin:18px 0 0;color:#dfe8e6}
+
+.lugar{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;margin:72px 0}
+.lugar:nth-child(even){grid-template-columns:1fr 1.25fr}
+.lugar:nth-child(even) .foto{order:2}
+.lugar p{margin:12px 0 0;color:#dde6e8}
+.foto{border:4px solid var(--madeira-escura);background:var(--madeira-escura);
+  box-shadow:0 0 0 4px var(--madeira),0 0 0 8px var(--madeira-escura),0 10px 0 4px rgba(0,0,0,.25)}
+.foto img{width:100%;height:auto}
+
+/* ---------- fundo do lago ---------- */
+.fundo{position:relative;margin-top:110px;padding:90px 0 40px;background:var(--areia);color:#3b2614}
+.fundo::before{content:"";position:absolute;left:0;right:0;top:-24px;height:25px;background:var(--areia);
+  clip-path:polygon(0 100%,0 60%,6% 60%,6% 32%,15% 32%,15% 0,27% 0,27% 40%,38% 40%,38% 64%,52% 64%,52% 24%,61% 24%,61% 0,72% 0,72% 48%,84% 48%,84% 20%,93% 20%,93% 56%,100% 56%,100% 100%)}
+.fundo .pedrinhas{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--areia-escura) 2px,transparent 2.5px),radial-gradient(#e8cd9f 2px,transparent 2.5px);
+  background-size:96px 64px,140px 90px;background-position:12px 20px,60px 50px;opacity:.7}
+.fundo .coluna{position:relative}
+.fundo p{color:#4a3220}
+.fundo a{color:#7a3e12}
+.fundo .botao{color:var(--creme)}
+.rodape{margin-top:48px;padding-top:20px;border-top:3px dashed var(--areia-escura);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
+
+/* ---------- a linha de pesca ---------- */
+.linha{position:absolute;top:0;width:2px;background:var(--linha);opacity:.75;pointer-events:none;z-index:1}
+.boia{position:absolute;width:20px;height:24px;margin-left:-9px;pointer-events:none;z-index:2;image-rendering:pixelated}
+@media (max-width:1099px){.linha,.boia{display:none}}
+
+@media (max-width:720px){
+  body{font-size:17px}
+  .lugar,.lugar:nth-child(even){grid-template-columns:1fr;gap:20px;margin:52px 0}
+  .lugar:nth-child(even) .foto{order:0}
+  .lingua{top:10px;right:10px}
+  .placa img{margin-top:58px}
+}
 </style>
 </head>
 <body>
+
+<header class="topo">
+  <img class="cena px-img" src="img/heroi.png" data-i18n-alt="alt_cena" alt="">
+  <div class="placa">
+    <div class="cordas"></div>
+    <img src="img/placa.png" alt="Pesca Pixel" width="1280" height="258">
+  </div>
+  <div class="lingua">
+    <button class="botao pequeno" id="btn-lingua" aria-haspopup="true" aria-expanded="false"><span data-px="t" data-s="2" data-i18n="nome_lingua">Português</span></button>
+    <ul id="menu-lingua" hidden>
+      <li><button class="botao pequeno" data-lg="pt" lang="pt"><span data-px="t" data-s="2">Português</span></button></li>
+      <li><button class="botao pequeno" data-lg="en" lang="en"><span data-px="t" data-s="2">English</span></button></li>
+      <li><button class="botao pequeno" data-lg="es" lang="es"><span data-px="t" data-s="2">Español</span></button></li>
+      <li><button class="botao pequeno" data-lg="fr" lang="fr"><span data-px="t" data-s="2">Français</span></button></li>
+    </ul>
+  </div>
+</header>
+
 <main>
-<h1>Pesca Pixel</h1>
-<p>Jogo de pesca aconchegante em pixel art, por GDABL. · A cozy pixel-art fishing game by GDABL.</p>
-<nav class="lojas">
-<a href="https://apps.apple.com/app/pesca-pixel/id6825345028">App Store (iPhone e iPad)</a>
-<a href="https://play.google.com/store/apps/details?id=com.pescapixel.pescapixel">Google Play (Android)</a>
-</nav>
-<div class="card">
-<p><strong>Suporte · Support · Soporte · Assistance</strong></p>
-<p>Dúvidas, problemas ou sugestões: escreva para <a href="mailto:contato@pescapixel.com">contato@pescapixel.com</a>.<br>
-Questions, problems or ideas: write to <a href="mailto:contato@pescapixel.com">contato@pescapixel.com</a>.</p>
-</div>
-<p><a href="privacidade.html">Política de privacidade · Privacy policy · Política de privacidad · Politique de confidentialité</a></p>
-<footer><p>Pesca Pixel · GDABL · <a href="mailto:contato@pescapixel.com">contato@pescapixel.com</a></p></footer>
+  <section class="coluna abertura">
+    <h1 data-px="b" data-s="4" data-sombra data-i18n="h1"></h1>
+    <p class="fatos" data-i18n="fatos"></p>
+    <div class="botoes">
+      <a class="botao" href="https://apps.apple.com/app/pesca-pixel/id6825345028"><span><small data-px="t" data-s="2" data-i18n="baixe_apple"></small><span data-px="b" data-s="3">App Store</span></span></a>
+      <a class="botao" href="https://play.google.com/store/apps/details?id=com.pescapixel.pescapixel"><span><small data-px="t" data-s="2" data-i18n="baixe_google"></small><span data-px="b" data-s="3">Google Play</span></span></a>
+    </div>
+  </section>
+
+  <section class="coluna" data-i18n-label="sec_jogo">
+    <article class="lugar">
+      <div class="foto"><img class="px-img" data-foto="03_lencois" data-i18n-alt="alt_1" alt="" loading="lazy"></div>
+      <div><h2 data-px="b" data-s="3" data-cor="#f2c55c" data-sombra data-i18n="t1"></h2><p data-i18n="p1"></p></div>
+    </article>
+    <article class="lugar">
+      <div class="foto"><img class="px-img" data-foto="10_livro" data-i18n-alt="alt_2" alt="" loading="lazy"></div>
+      <div><h2 data-px="b" data-s="3" data-cor="#f2c55c" data-sombra data-i18n="t2"></h2><p data-i18n="p2"></p></div>
+    </article>
+    <article class="lugar">
+      <div class="foto"><img class="px-img" data-foto="07_casa" data-i18n-alt="alt_3" alt="" loading="lazy"></div>
+      <div><h2 data-px="b" data-s="3" data-cor="#f2c55c" data-sombra data-i18n="t3"></h2><p data-i18n="p3"></p></div>
+    </article>
+    <article class="lugar">
+      <div class="foto"><img class="px-img" data-foto="05_moradores" data-i18n-alt="alt_4" alt="" loading="lazy"></div>
+      <div><h2 data-px="b" data-s="3" data-cor="#f2c55c" data-sombra data-i18n="t4"></h2><p data-i18n="p4"></p></div>
+    </article>
+  </section>
+
+  <section class="fundo" data-i18n-label="sec_fundo">
+    <div class="pedrinhas"></div>
+    <div class="coluna">
+      <h2 data-px="b" data-s="4" data-cor="#4a2a17" data-i18n="bora"></h2>
+      <p data-i18n="lojas"></p>
+      <div class="botoes">
+        <a class="botao" href="https://apps.apple.com/app/pesca-pixel/id6825345028"><span><small data-px="t" data-s="2" data-i18n="baixe_apple"></small><span data-px="b" data-s="3">App Store</span></span></a>
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.pescapixel.pescapixel"><span><small data-px="t" data-s="2" data-i18n="baixe_google"></small><span data-px="b" data-s="3">Google Play</span></span></a>
+      </div>
+      <div class="rodape">
+        <span><span data-i18n="duvidas"></span> <a href="mailto:contato@pescapixel.com">contato@pescapixel.com</a></span>
+        <a id="link-privacidade" href="privacidade.html" data-i18n="privacidade"></a>
+        <span data-i18n="gdabl"></span>
+      </div>
+    </div>
+  </section>
 </main>
+
+<div class="linha" aria-hidden="true"></div>
+<canvas class="boia" width="10" height="12" aria-hidden="true"></canvas>
+
+<script src="fonte.js"></script>
+<script>
+const TEXTOS = {
+  pt: {
+    nome_lingua: "Português", html: "pt-BR",
+    titulo: "Pesca Pixel: jogo de pesca aconchegante em pixel art",
+    descricao: "Pesca Pixel é um jogo de pesca aconchegante em pixel art para iPhone, iPad, Android e PC. Compra única, sem anúncios, funciona sem internet.",
+    alt_cena: "Pescando no píer do Lago ao entardecer, com um peixe pulando",
+    h1: "Um jogo de pesca aconchegante em pixel art.",
+    fatos: "Para iPhone, iPad, Android e PC. Compra única, sem anúncios e funciona sem internet. Em português, inglês, espanhol e francês.",
+    baixe_apple: "Baixe na", baixe_google: "Disponível no",
+    sec_jogo: "O que tem no jogo", sec_fundo: "Baixar e suporte",
+    t1: "Pesque pela ilha inteira", p1: "Do lago do píer às dunas dos Lençóis, às termas e ao naufrágio. Cada lugar tem os seus peixes, o seu horário e a sua estação do ano.",
+    alt_1: "Pescando nas lagoas dos Lençóis, com um morador e a arara",
+    t2: "Complete o Livro do Pescador", p2: "Mais de 600 peixes para descobrir, dos comuns aos chefes lendários. Os que você pesca vão para o museu.",
+    alt_2: "O Livro do Pescador com os peixes do Recife",
+    t3: "Arrume a sua casa", p3: "Uma casa no píer para decorar do seu jeito, com aquário e um cantinho para cada pet.",
+    alt_3: "A casa do píer por dentro, com lareira e aquário",
+    t4: "Conheça os moradores", p4: "Gente com histórias, pedidos e alguns mistérios espalhados pela ilha.",
+    alt_4: "Conversa com a Capitã Marisa, no Porto",
+    bora: "Bora pescar?", lojas: "O Pesca Pixel está na App Store e na Google Play.",
+    duvidas: "Dúvidas ou sugestões:", privacidade: "Política de privacidade", ancora: "pt", gdabl: "Um jogo por GDABL"
+  },
+  en: {
+    nome_lingua: "English", html: "en",
+    titulo: "Pesca Pixel: a cozy pixel-art fishing game",
+    descricao: "Pesca Pixel is a cozy pixel-art fishing game for iPhone, iPad, Android and PC. One-time purchase, no ads, works offline.",
+    alt_cena: "Fishing from the Lake pier at sunset, with a fish jumping",
+    h1: "A cozy fishing game in pixel art.",
+    fatos: "For iPhone, iPad, Android and PC. One-time purchase, no ads, and it works offline. In English, Portuguese, Spanish and French.",
+    baixe_apple: "Download on the", baixe_google: "Get it on",
+    sec_jogo: "What's in the game", sec_fundo: "Download and support",
+    t1: "Fish all over the island", p1: "From the lake by the pier to the dunes of Lençóis, the hot springs and the shipwreck. Every place has its own fish, hours and season.",
+    alt_1: "Fishing in the Lençóis lagoons, with a local and the macaw",
+    t2: "Fill the Angler's Book", p2: "Over 600 fish to discover, from common ones to legendary bosses. The ones you catch go to the museum.",
+    alt_2: "The Angler's Book showing the Reef fish",
+    t3: "Make the house yours", p3: "A house on the pier to decorate your way, with an aquarium and a cozy corner for each pet.",
+    alt_3: "Inside the pier house, with a fireplace and an aquarium",
+    t4: "Meet the locals", p4: "People with stories, requests and a few mysteries scattered around the island.",
+    alt_4: "Talking with Captain Marisa at the Harbor",
+    bora: "Ready to fish?", lojas: "Pesca Pixel is on the App Store and Google Play.",
+    duvidas: "Questions or ideas:", privacidade: "Privacy policy", ancora: "en", gdabl: "A game by GDABL"
+  },
+  es: {
+    nome_lingua: "Español", html: "es",
+    titulo: "Pesca Pixel: un acogedor juego de pesca en pixel art",
+    descricao: "Pesca Pixel es un acogedor juego de pesca en pixel art para iPhone, iPad, Android y PC. Compra única, sin anuncios, funciona sin internet.",
+    alt_cena: "Pescando en el muelle del Lago al atardecer, con un pez saltando",
+    h1: "Un acogedor juego de pesca en pixel art.",
+    fatos: "Para iPhone, iPad, Android y PC. Compra única, sin anuncios y funciona sin internet. En español, inglés, portugués y francés.",
+    baixe_apple: "Descárgalo en la", baixe_google: "Disponible en",
+    sec_jogo: "Qué hay en el juego", sec_fundo: "Descargar y soporte",
+    t1: "Pesca por toda la isla", p1: "Del lago del muelle a las dunas de los Lençóis, las termas y el naufragio. Cada lugar tiene sus peces, su horario y su estación.",
+    alt_1: "Pescando en las lagunas de los Lençóis, con un vecino y el guacamayo",
+    t2: "Completa el Libro del Pescador", p2: "Más de 600 peces por descubrir, de los comunes a los jefes legendarios. Los que pescas van al museo.",
+    alt_2: "El Libro del Pescador con los peces del Arrecife",
+    t3: "Arregla tu casa", p3: "Una casa en el muelle para decorar a tu manera, con acuario y un rincón para cada mascota.",
+    alt_3: "La casa del muelle por dentro, con chimenea y acuario",
+    t4: "Conoce a los vecinos", p4: "Gente con historias, encargos y algunos misterios repartidos por la isla.",
+    alt_4: "Charla con la Capitana Marisa, en el Puerto",
+    bora: "¿Vamos a pescar?", lojas: "Pesca Pixel está en la App Store y en Google Play.",
+    duvidas: "Dudas o sugerencias:", privacidade: "Política de privacidad", ancora: "es", gdabl: "Un juego de GDABL"
+  },
+  fr: {
+    nome_lingua: "Français", html: "fr",
+    titulo: "Pesca Pixel : un jeu de pêche douillet en pixel art",
+    descricao: "Pesca Pixel est un jeu de pêche douillet en pixel art pour iPhone, iPad, Android et PC. Achat unique, sans publicité, fonctionne hors ligne.",
+    alt_cena: "Pêche sur le ponton du Lac au coucher du soleil, avec un poisson qui saute",
+    h1: "Un jeu de pêche douillet en pixel art.",
+    fatos: "Pour iPhone, iPad, Android et PC. Achat unique, sans publicité, et il fonctionne hors ligne. En français, anglais, espagnol et portugais.",
+    baixe_apple: "Télécharger dans l'", baixe_google: "Disponible sur",
+    sec_jogo: "Dans le jeu", sec_fundo: "Télécharger et assistance",
+    t1: "Pêche sur toute l'île", p1: "Du lac du ponton aux dunes des Lençóis, aux sources chaudes et à l'épave. Chaque lieu a ses poissons, ses horaires et sa saison.",
+    alt_1: "Pêche dans les lagons des Lençóis, avec un habitant et l'ara",
+    t2: "Complète le Livre du Pêcheur", p2: "Plus de 600 poissons à découvrir, des plus communs aux boss légendaires. Ceux que tu pêches vont au musée.",
+    alt_2: "Le Livre du Pêcheur avec les poissons du Récif",
+    t3: "Aménage ta maison", p3: "Une maison sur le ponton à décorer à ta façon, avec un aquarium et un coin pour chaque animal.",
+    alt_3: "L'intérieur de la maison du ponton, avec cheminée et aquarium",
+    t4: "Rencontre les habitants", p4: "Des gens avec leurs histoires, leurs demandes et quelques mystères cachés sur l'île.",
+    alt_4: "Conversation avec la Capitaine Marisa, au Port",
+    bora: "On va pêcher ?", lojas: "Pesca Pixel est sur l'App Store et Google Play.",
+    duvidas: "Questions ou idées :", privacidade: "Politique de confidentialité", ancora: "fr", gdabl: "Un jeu de GDABL"
+  }
+};
+</script>
+<script>
+/* Texto com a fonte de pixel do próprio jogo (desenhada a partir dos mesmos desenhos das letras). */
+(function(){
+  const dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
+  function glifo(f, ch){ return PX_FONTE[f][ch] || PX_FONTE[f][ch.toLowerCase()] || PX_FONTE[f]['?']; }
+  function largCh(f, ch){ if(ch===' ') return 4; const g=glifo(f,ch); let w=0; for(const r of g[1]) w=Math.max(w,r.length); return w+(f==='b'?1:0)+1; }
+  function largura(f, s){ let w=0; for(const ch of s) w+=largCh(f,ch); return Math.max(0,w-1); }
+  function quebra(f, texto, max){
+    const linhas=[]; let atual='';
+    for(const p of texto.split(/\s+/)){ const t=atual?atual+' '+p:p; if(largura(f,t)<=max||!atual) atual=t; else {linhas.push(atual); atual=p;} }
+    if(atual) linhas.push(atual); return linhas;
+  }
+  function escalaDe(el){ let s=+el.dataset.s||2; if(innerWidth<720&&s>2) s-=1; return s; }
+  function desenha(el){
+    const f=el.dataset.px==='b'?'b':'t', texto=el.dataset.texto, s=escalaDe(el);
+    const cor=el.dataset.cor||getComputedStyle(el).color, sombra='sombra' in el.dataset;
+    const max=Math.floor(Math.max(40,(el.parentElement.closest('.coluna,.lugar > div,.botao,.lingua')||el.parentElement).clientWidth)/s);
+    const linhas=quebra(f,texto,el.closest('.botao')?9999:max);
+    const alt=14, passo=alt+1;
+    const W=Math.max(...linhas.map(l=>largura(f,l)))+1, H=linhas.length*passo;
+    let c=el.querySelector('canvas'); if(!c){ c=document.createElement('canvas'); c.className='px'; c.setAttribute('aria-hidden','true'); el.appendChild(c); }
+    c.width=W*s*dpr; c.height=H*s*dpr; c.style.width=W*s+'px'; c.style.height=H*s+'px';
+    const g=c.getContext('2d'); const k=s*dpr;
+    function pinta(cr,ox,oy){
+      g.fillStyle=cr;
+      linhas.forEach((l,i)=>{ let x=0; const y0=i*passo+2;
+        for(const ch of l){ if(ch===' '){x+=4;continue;} const [dy,rows]=glifo(f,ch);
+          rows.forEach((r,ry)=>{ for(let rx=0;rx<r.length;rx++) if(r[rx]==='#'){
+            g.fillRect((x+rx+ox)*k,(y0+ry+dy+oy)*k,(f==='b'?2:1)*k,k);} });
+          x+=largCh(f,ch); } });
+    }
+    if(sombra) pinta('rgba(20,14,10,.55)',1,1);
+    pinta(cor,0,0);
+  }
+  const els=[...document.querySelectorAll('[data-px]')];
+  function poeTexto(el,t){ el.dataset.texto=t; el.innerHTML='<span class="so-leitor">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'; }
+  els.forEach(el=>{ if(!el.dataset.i18n) poeTexto(el,el.textContent.trim()); });
+  const tudo=()=>els.forEach(desenha);
+
+  /* Línguas: a do aparelho (ou a escolhida antes); inglês se não for uma das quatro. */
+  function escolheLingua(){
+    const q=new URLSearchParams(location.search).get('lang'); if(TEXTOS[q]) return q;
+    try{ const s=localStorage.getItem('lingua'); if(TEXTOS[s]) return s; }catch(e){}
+    for(const l of (navigator.languages||[navigator.language||'en'])){ const k=(l||'').slice(0,2).toLowerCase(); if(TEXTOS[k]) return k; }
+    return 'en';
+  }
+  function aplica(lg){
+    const T=TEXTOS[lg];
+    document.documentElement.lang=T.html; document.title=T.titulo;
+    document.querySelector('meta[name=description]').content=T.descricao;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{ const t=T[el.dataset.i18n]; if('px' in el.dataset) poeTexto(el,t); else el.textContent=t; });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.alt=T[el.dataset.i18nAlt]);
+    document.querySelectorAll('[data-i18n-label]').forEach(el=>el.setAttribute('aria-label',T[el.dataset.i18nLabel]));
+    document.querySelectorAll('[data-foto]').forEach(el=>el.src='img/'+lg+'/'+el.dataset.foto+'.png');
+    document.getElementById('link-privacidade').href='privacidade.html#'+T.ancora;
+    document.getElementById('btn-lingua').setAttribute('aria-label',T.nome_lingua);
+    document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-current',b.dataset.lg===lg?'true':'false'));
+    tudo();
+  }
+  const btn=document.getElementById('btn-lingua'), menu=document.getElementById('menu-lingua');
+  function abre(sim){ menu.hidden=!sim; btn.setAttribute('aria-expanded',sim?'true':'false'); if(sim) tudo(); }
+  btn.addEventListener('click',e=>{ e.stopPropagation(); abre(menu.hidden); if(!menu.hidden) menu.querySelector('[aria-current=true]')?.focus(); });
+  menu.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; try{localStorage.setItem('lingua',b.dataset.lg);}catch(_){} aplica(b.dataset.lg); abre(false); btn.focus(); });
+  document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.lingua')) abre(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ abre(false); btn.focus(); } });
+  aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();linha();},120);});
+
+  /* A linha de pesca: sai da boia da placa e desce pela página; a boia acompanha a rolagem. */
+  const linhaEl=document.querySelector('.linha'), boia=document.querySelector('.boia'), placa=document.querySelector('.placa img');
+  const bg=boia.getContext('2d');
+  [['....##....'],['...#..#...'],['..#RRRR#..'],['.#RRWRRR#.'],['.#RRRRRR#.'],['.#WWWWWW#.'],['.#WWWWWW#.'],['..#WWWW#..'],['...####...'],['....##....'],['....##....'],['..........']]
+    .forEach(([r],y)=>{ for(let x=0;x<r.length;x++){ const c=r[x]; if(c==='.')continue;
+      bg.fillStyle=c==='#'?'#3a1c12':c==='R'?'#d8392f':'#f7efe2'; bg.fillRect(x,y,1,1);} });
+  boia.style.width='20px'; boia.style.height='24px';
+  function linha(){
+    const r=placa.getBoundingClientRect(), x=r.left+scrollX+r.width*0.921, topo=r.bottom+scrollY-1;
+    const fim=document.querySelector('.fundo').offsetTop+20;
+    const y=Math.min(fim, Math.max(topo, scrollY+innerHeight*0.62));
+    linhaEl.style.left=x+'px'; linhaEl.style.top=topo+'px'; linhaEl.style.height=Math.max(0,y-topo)+'px';
+    boia.style.left=x+'px'; boia.style.top=(y-2)+'px';
+  }
+  addEventListener('scroll',linha,{passive:true}); addEventListener('load',linha); linha();
+})();
+</script>
 </body>
 </html>
