@@ -27,8 +27,12 @@ a{color:var(--ouro)}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 
 /* ---------- céu e placa ---------- */
-.topo{position:relative;background:#2c3f52}
-.cena{width:100%;height:auto;aspect-ratio:480/270;max-height:92vh;min-height:430px;object-fit:cover;object-position:14% 100%}
+.topo{position:relative;background:var(--agua)}
+/* a cena se funde na água da página: sem emenda, mesmo se o navegador mudar um pouco as cores da imagem */
+.topo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46%;pointer-events:none;
+  background:linear-gradient(rgba(28,63,91,0),rgba(28,63,91,.55) 55%,var(--agua) 94%)}
+.cena{width:100%;height:auto;aspect-ratio:480/270;min-height:430px;object-fit:cover;object-position:14% 0}
+@media (min-width:721px){.cena{aspect-ratio:480/212}}
 .placa{position:absolute;left:50%;top:0;width:min(940px,100vw - 340px);transform:translateX(-50%)}
 .placa .cordas{position:absolute;inset:-60vh 0 auto 0;height:60vh;pointer-events:none}
 .placa .cordas::before,.placa .cordas::after{content:"";position:absolute;bottom:0;width:max(3px,.3vw);height:100%;background:#d8c08a}
@@ -54,8 +58,17 @@ a{color:var(--ouro)}
 
 /* ---------- conteúdo ---------- */
 main{position:relative}
+/* os brilhos da água continuam para baixo da cena e vão sumindo com a profundidade */
+main::before{content:"";position:absolute;inset:0 0 auto 0;height:1100px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='420' fill='%237fa3b8' shape-rendering='crispEdges'%3E%3Cpath d='M60 30h36v3h-36zM300 66h24v3h-24zM540 24h48v3h-48zM810 54h30v3h-30zM168 126h42v3h-42zM426 150h24v3h-24zM690 132h36v3h-36zM888 174h42v3h-42zM30 216h24v3h-24zM342 234h48v3h-48zM600 222h30v3h-30zM780 270h24v3h-24zM204 312h30v3h-30zM480 330h42v3h-42zM72 372h48v3h-48zM702 366h36v3h-36zM906 390h24v3h-24z'/%3E%3C/svg%3E") 50% 0;
+  opacity:.4;
+  /* só nas laterais (atrás do texto pareciam sublinhados) */
+  -webkit-mask-image:linear-gradient(#000,transparent),linear-gradient(90deg,#000 calc(50% - 390px),transparent 0,transparent calc(50% + 390px),#000 0);
+  mask-image:linear-gradient(#000,transparent),linear-gradient(90deg,#000 calc(50% - 390px),transparent 0,transparent calc(50% + 390px),#000 0);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+main>section{position:relative}
 .coluna{width:min(720px,100% - 40px);margin:0 auto}
-.abertura{padding:56px 0 24px}
+.abertura{padding:20px 0 24px}
 .abertura .fatos{margin:18px 0 0;color:#dfe8e6}
 
 .lugar{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;margin:72px 0}
