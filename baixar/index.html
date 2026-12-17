@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o Pesca Pixel</title>
+<meta name="description" content="Baixe o Pesca Pixel na App Store ou na Google Play.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icone.png">
+<meta property="og:title" content="Pesca Pixel">
+<meta property="og:description" content="Um jogo de pesca aconchegante em pixel art. Baixe na App Store ou na Google Play.">
+<meta property="og:image" content="https://pescapixel.com/img/placa_boia_longa.png">
+<script>
+/* Um link só para as duas lojas (stories, bio): o iPhone e o iPad vão para a App Store, o Android para a Google Play
+   e o computador para a página inicial. */
+(function () {
+  var APPLE = 'https://apps.apple.com/app/pesca-pixel/id6825345028',
+      GOOGLE = 'https://play.google.com/store/apps/details?id=com.pescapixel.pescapixel',
+      ua = navigator.userAgent || '',
+      ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;   // o iPad se apresenta como Mac
+  var destino = /Android/i.test(ua) ? GOOGLE : (/iPhone|iPad|iPod/i.test(ua) || ipad) ? APPLE : '../';
+  window.PESCA_DESTINO = destino;
+  if (!/[?&]teste/.test(location.search)) location.replace(destino);
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1c3f5b;color:#fdf0d5;font:18px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;text-align:center}
+main{padding:24px}
+img{width:min(420px,80vw);height:auto;image-rendering:pixelated}
+a{display:inline-block;margin:8px;padding:12px 18px 14px;color:#fdf0d5;text-decoration:none;background:#94592f;border:3px solid #4a2a17;
+  box-shadow:inset 3px 3px 0 #b8743f,inset -3px -3px 0 #6e3f20}
+a:focus-visible{outline:3px solid #f2c55c;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img src="../img/placa_boia_longa.png" alt="Pesca Pixel" width="1280" height="420">
+  <p>Abrindo a loja… · Opening the store…</p>
+  <p><a href="https://apps.apple.com/app/pesca-pixel/id6825345028">App Store</a><a href="https://play.google.com/store/apps/details?id=com.pescapixel.pescapixel">Google Play</a></p>
+</main>
+</body>
+</html>
