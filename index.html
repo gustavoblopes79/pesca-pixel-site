@@ -79,6 +79,22 @@ main>section{position:relative}
   box-shadow:0 0 0 4px var(--madeira),0 0 0 8px var(--madeira-escura),0 10px 0 4px rgba(0,0,0,.25)}
 .foto img{width:100%;height:auto}
 
+/* ---------- pescar aqui no site ---------- */
+.pescaria{margin-top:56px}
+.pescaria>p{margin:10px 0 20px;color:#dde6e8}
+.tela{position:relative;line-height:0;overflow:hidden}
+#pesca{display:block;width:100%;aspect-ratio:480/236;image-rendering:pixelated;background:#3f87b0 url(pesca/capa.png) 0 0/auto 100%}
+@media (max-width:600px){#pesca{aspect-ratio:251/236}}
+.jogando #pesca{touch-action:none;cursor:pointer;background:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tela .comecar{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);cursor:pointer;line-height:1.2}
+.tela .comecar:active{transform:translate(-50%,calc(-50% + 3px))}
+.pescaria .baixo{display:flex;justify-content:flex-end;margin-top:20px}
+.pescaria .baixo button{font:inherit;cursor:pointer}
+#pesca-album{display:block;margin-top:14px;image-rendering:pixelated}
+#pesca-fim{margin-top:28px}
+#pesca-fim p{margin:10px 0 0;color:#dde6e8}
+[hidden]{display:none!important}
+
 /* ---------- fundo do lago ---------- */
 .fundo{position:relative;margin-top:110px;padding:90px 0 40px;background:var(--areia);color:#3b2614}
 .fundo::before{content:"";position:absolute;left:0;right:0;top:-24px;height:25px;background:var(--areia);
@@ -133,6 +149,26 @@ main>section{position:relative}
     </div>
   </section>
 
+  <section class="coluna pescaria" data-i18n-label="sec_pescar">
+    <h2 data-px="b" data-s="3" data-cor="#f2c55c" data-sombra data-i18n="pesca_t"></h2>
+    <p data-i18n="pesca_p"></p>
+    <div class="foto tela">
+      <canvas id="pesca" width="480" height="236" tabindex="-1" role="application" data-i18n-label="pesca_l"></canvas>
+      <button class="botao comecar" id="pesca-comecar"><span data-px="b" data-s="3" data-i18n="pesca_b"></span></button>
+    </div>
+    <div class="baixo"><button class="botao pequeno" id="pesca-som" aria-pressed="false" hidden><span data-px="t" data-s="2"></span></button></div>
+    <canvas id="pesca-album" role="img" hidden></canvas>
+    <p class="so-leitor" id="pesca-fala" aria-live="polite"></p>
+    <div id="pesca-fim" hidden>
+      <h3 data-px="b" data-s="3" data-cor="#f2c55c" data-sombra style="margin:0"></h3>
+      <p data-i18n="pesca_fim"></p>
+      <div class="botoes">
+        <a class="botao" href="https://apps.apple.com/app/pesca-pixel/id6825345028"><span><small data-px="t" data-s="2" data-i18n="baixe_apple"></small><span data-px="b" data-s="3">App Store</span></span></a>
+        <a class="botao" href="https://play.google.com/store/apps/details?id=com.pescapixel.pescapixel"><span><small data-px="t" data-s="2" data-i18n="baixe_google"></small><span data-px="b" data-s="3">Google Play</span></span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="coluna" data-i18n-label="sec_jogo">
     <article class="lugar">
       <div class="foto"><img class="px-img" data-foto="03_lencois" data-i18n-alt="alt_1" alt="" loading="lazy"></div>
@@ -175,6 +211,7 @@ main>section{position:relative}
 <script>
 const TEXTOS = {
   pt: {
+    sec_pescar: "Pescar aqui no site", pesca_t: "Experimente: pesque agora", pesca_p: "Uma amostra do Lago, aqui mesmo no navegador. São 6 peixes: quantos você consegue?", pesca_b: "Pescar agora", pesca_l: "Jogo de pesca. Segure a barra de espaço ou o dedo para jogar.", pesca_fim: "No jogo completo, são 676 peixes em 19 lugares, com casa, pets, moradores e mistérios.",
     nome_lingua: "Português", html: "pt-BR",
     titulo: "Pesca Pixel: jogo de pesca aconchegante em pixel art",
     descricao: "Pesca Pixel é um jogo de pesca aconchegante em pixel art para iPhone, iPad, Android e PC. Compra única, sem anúncios, funciona sem internet.",
@@ -185,7 +222,7 @@ const TEXTOS = {
     sec_jogo: "O que tem no jogo", sec_fundo: "Baixar e suporte",
     t1: "Pesque pela ilha inteira", p1: "Do lago do píer às dunas dos Lençóis, às termas e ao naufrágio. Cada lugar tem os seus peixes, o seu horário e a sua estação do ano.",
     alt_1: "Pescando nas lagoas dos Lençóis, com um morador e a arara",
-    t2: "Complete o Livro do Pescador", p2: "Mais de 600 peixes para descobrir, dos comuns aos chefes lendários. Os que você pesca vão para o museu.",
+    t2: "Complete o Livro do Pescador", p2: "São 676 peixes em 19 lugares, dos comuns aos chefes lendários. Os que você pesca vão para o museu.",
     alt_2: "O Livro do Pescador com os peixes do Recife",
     t3: "Arrume a sua casa", p3: "Uma casa no píer para decorar do seu jeito, com aquário e um cantinho para cada pet.",
     alt_3: "A casa do píer por dentro, com lareira e aquário",
@@ -195,6 +232,7 @@ const TEXTOS = {
     duvidas: "Dúvidas ou sugestões:", privacidade: "Política de privacidade", ancora: "pt", gdabl: "Um jogo por GDABL"
   },
   en: {
+    sec_pescar: "Fish right here", pesca_t: "Try it: fish now", pesca_p: "A taste of the Lake, right here in your browser. There are 6 fish: how many can you catch?", pesca_b: "Fish now", pesca_l: "Fishing game. Hold the space bar or your finger to play.", pesca_fim: "The full game has 676 fish in 19 places, with a home, pets, villagers and mysteries.",
     nome_lingua: "English", html: "en",
     titulo: "Pesca Pixel: a cozy pixel-art fishing game",
     descricao: "Pesca Pixel is a cozy pixel-art fishing game for iPhone, iPad, Android and PC. One-time purchase, no ads, works offline.",
@@ -205,7 +243,7 @@ const TEXTOS = {
     sec_jogo: "What's in the game", sec_fundo: "Download and support",
     t1: "Fish all over the island", p1: "From the lake by the pier to the dunes of Lençóis, the hot springs and the shipwreck. Every place has its own fish, hours and season.",
     alt_1: "Fishing in the Lençóis lagoons, with a local and the macaw",
-    t2: "Fill the Angler's Book", p2: "Over 600 fish to discover, from common ones to legendary bosses. The ones you catch go to the museum.",
+    t2: "Fill the Angler's Book", p2: "There are 676 fish in 19 places, from common ones to legendary bosses. The ones you catch go to the museum.",
     alt_2: "The Angler's Book showing the Reef fish",
     t3: "Make the house yours", p3: "A house on the pier to decorate your way, with an aquarium and a cozy corner for each pet.",
     alt_3: "Inside the pier house, with a fireplace and an aquarium",
@@ -215,6 +253,7 @@ const TEXTOS = {
     duvidas: "Questions or ideas:", privacidade: "Privacy policy", ancora: "en", gdabl: "A game by GDABL"
   },
   es: {
+    sec_pescar: "Pescar aquí en el sitio", pesca_t: "Pruébalo: pesca ahora", pesca_p: "Una muestra del Lago, aquí mismo en el navegador. Son 6 peces: ¿cuántos consigues?", pesca_b: "Pescar ahora", pesca_l: "Juego de pesca. Mantén la barra espaciadora o el dedo para jugar.", pesca_fim: "El juego completo tiene 676 peces en 19 lugares, con casa, mascotas, vecinos y misterios.",
     nome_lingua: "Español", html: "es",
     titulo: "Pesca Pixel: un acogedor juego de pesca en pixel art",
     descricao: "Pesca Pixel es un acogedor juego de pesca en pixel art para iPhone, iPad, Android y PC. Compra única, sin anuncios, funciona sin internet.",
@@ -225,7 +264,7 @@ const TEXTOS = {
     sec_jogo: "Qué hay en el juego", sec_fundo: "Descargar y soporte",
     t1: "Pesca por toda la isla", p1: "Del lago del muelle a las dunas de los Lençóis, las termas y el naufragio. Cada lugar tiene sus peces, su horario y su estación.",
     alt_1: "Pescando en las lagunas de los Lençóis, con un vecino y el guacamayo",
-    t2: "Completa el Libro del Pescador", p2: "Más de 600 peces por descubrir, de los comunes a los jefes legendarios. Los que pescas van al museo.",
+    t2: "Completa el Libro del Pescador", p2: "Son 676 peces en 19 lugares, de los comunes a los jefes legendarios. Los que pescas van al museo.",
     alt_2: "El Libro del Pescador con los peces del Arrecife",
     t3: "Arregla tu casa", p3: "Una casa en el muelle para decorar a tu manera, con acuario y un rincón para cada mascota.",
     alt_3: "La casa del muelle por dentro, con chimenea y acuario",
@@ -235,6 +274,7 @@ const TEXTOS = {
     duvidas: "Dudas o sugerencias:", privacidade: "Política de privacidad", ancora: "es", gdabl: "Un juego de GDABL"
   },
   fr: {
+    sec_pescar: "Pêcher ici sur le site", pesca_t: "Essaie : pêche maintenant", pesca_p: "Un avant-goût du Lac, ici même dans ton navigateur. Il y a 6 poissons : combien en auras-tu ?", pesca_b: "Pêcher maintenant", pesca_l: "Jeu de pêche. Maintiens la barre d'espace ou le doigt pour jouer.", pesca_fim: "Le jeu complet compte 676 poissons dans 19 lieux, avec une maison, des compagnons, des habitants et des mystères.",
     nome_lingua: "Français", html: "fr",
     titulo: "Pesca Pixel : un jeu de pêche douillet en pixel art",
     descricao: "Pesca Pixel est un jeu de pêche douillet en pixel art pour iPhone, iPad, Android et PC. Achat unique, sans publicité, fonctionne hors ligne.",
@@ -245,7 +285,7 @@ const TEXTOS = {
     sec_jogo: "Dans le jeu", sec_fundo: "Télécharger et assistance",
     t1: "Pêche sur toute l'île", p1: "Du lac du ponton aux dunes des Lençóis, aux sources chaudes et à l'épave. Chaque lieu a ses poissons, ses horaires et sa saison.",
     alt_1: "Pêche dans les lagons des Lençóis, avec un habitant et l'ara",
-    t2: "Complète le Livre du Pêcheur", p2: "Plus de 600 poissons à découvrir, des plus communs aux boss légendaires. Ceux que tu pêches vont au musée.",
+    t2: "Complète le Livre du Pêcheur", p2: "Il y a 676 poissons dans 19 lieux, des plus communs aux boss légendaires. Ceux que tu pêches vont au musée.",
     alt_2: "Le Livre du Pêcheur avec les poissons du Récif",
     t3: "Aménage ta maison", p3: "Une maison sur le ponton à décorer à ta façon, avec un aquarium et un coin pour chaque animal.",
     alt_3: "L'intérieur de la maison du ponton, avec cheminée et aquarium",
@@ -313,7 +353,7 @@ const TEXTOS = {
     document.getElementById('link-privacidade').href='privacidade.html#'+T.ancora;
     document.getElementById('btn-lingua').setAttribute('aria-label',T.nome_lingua);
     document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-current',b.dataset.lg===lg?'true':'false'));
-    tudo();
+    tudo(); if(window.PESCA) PESCA.lingua();
   }
   const btn=document.getElementById('btn-lingua'), menu=document.getElementById('menu-lingua');
   function abre(sim){ menu.hidden=!sim; btn.setAttribute('aria-expanded',sim?'true':'false'); if(sim) tudo(); }
@@ -321,6 +361,14 @@ const TEXTOS = {
   menu.addEventListener('click',e=>{ const b=e.target.closest('[data-lg]'); if(!b) return; try{localStorage.setItem('lingua',b.dataset.lg);}catch(_){} aplica(b.dataset.lg); abre(false); btn.focus(); });
   document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.lingua')) abre(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ abre(false); btn.focus(); } });
+  /* a mini-demo só é baixada quando a pessoa quer pescar */
+  window.PX={glifo,largCh,largura,quebra,desenha,poeTexto};
+  /* a capa já fica do tamanho do jogo, para a página não pular no clique (a mesma conta do mede() de pescar.js) */
+  const capa=()=>{ if(window.PESCA) return; const c=document.getElementById('pesca'),l=c.parentElement.clientWidth,D=Math.round(l*(window.devicePixelRatio||1)),S=Math.max(1,Math.ceil(D/(l<560?262:480))); c.style.aspectRatio=Math.max(200,Math.floor(D/S))+'/236'; };
+  capa(); addEventListener('resize',capa);
+  const traz=src=>new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); });
+  document.getElementById('pesca-comecar').addEventListener('click',async e=>{ const b=e.currentTarget; if(b.disabled) return; b.disabled=true;
+    try{ if(!window.PESCA){ await traz('pesca/pecas.js'); await traz('pesca/pescar.js'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
   aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();},120);});
 
 })();
