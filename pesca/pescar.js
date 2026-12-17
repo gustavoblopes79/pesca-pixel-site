@@ -267,6 +267,8 @@
   /* ---------- controles e ciclo ---------- */
   cv.addEventListener('pointerdown', e => { if (!rodando || e.button > 0) return; e.preventDefault(); cv.focus({ preventScroll: true }); try { cv.setPointerCapture(e.pointerId); } catch (_) { } aperta(); });
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) cv.addEventListener(ev, () => { if (segura) solta(); });
+  // no iPhone, segurar o dedo selecionaria um texto da página e abriria o menu Copiar: o toque na cena é só do jogo
+  for (const ev of ['touchstart', 'touchmove', 'touchend']) cv.addEventListener(ev, e => { if (rodando && e.cancelable) e.preventDefault(); }, { passive: false });
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('keydown', e => { if (rodando && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) aperta(); } });
   cv.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); solta(); } }); cv.addEventListener('blur', () => { if (segura) solta(); });

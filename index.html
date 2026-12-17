@@ -88,6 +88,7 @@ main>section{position:relative}
 .jogando #pesca{touch-action:none;cursor:pointer;background:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tela .comecar{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);cursor:pointer;line-height:1.2}
 .tela .comecar:active{transform:translate(-50%,calc(-50% + 3px))}
+.pescaria:has(.jogando){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .pescaria .baixo{display:flex;justify-content:flex-end;margin-top:20px}
 .pescaria .baixo button{font:inherit;cursor:pointer}
 #pesca-album{display:block;margin-top:14px;image-rendering:pixelated}
@@ -368,7 +369,7 @@ const TEXTOS = {
   capa(); addEventListener('resize',capa);
   const traz=src=>new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); });
   document.getElementById('pesca-comecar').addEventListener('click',async e=>{ const b=e.currentTarget; if(b.disabled) return; b.disabled=true;
-    try{ if(!window.PESCA){ await traz('pesca/pecas.js'); await traz('pesca/pescar.js'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
+    try{ if(!window.PESCA){ await traz('pesca/pecas.js'); await traz('pesca/pescar.js?v=2'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
   aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();},120);});
 
 })();
