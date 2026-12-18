@@ -89,7 +89,7 @@ main>section{position:relative}
 .tela .comecar{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);cursor:pointer;line-height:1.2}
 .tela .comecar:active{transform:translate(-50%,calc(-50% + 3px))}
 .pescaria:has(.jogando){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.pescaria .baixo{display:flex;justify-content:flex-end;margin-top:20px}
+.pescaria .baixo{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:20px}
 .pescaria .baixo button{font:inherit;cursor:pointer}
 #pesca-album{display:block;margin-top:14px;image-rendering:pixelated}
 #pesca-fim{margin-top:28px}
@@ -157,7 +157,7 @@ main>section{position:relative}
       <canvas id="pesca" width="480" height="236" tabindex="-1" role="application" data-i18n-label="pesca_l"></canvas>
       <button class="botao comecar" id="pesca-comecar"><span data-px="b" data-s="3" data-i18n="pesca_b"></span></button>
     </div>
-    <div class="baixo"><button class="botao pequeno" id="pesca-som" aria-pressed="false" hidden><span data-px="t" data-s="2"></span></button></div>
+    <div class="baixo"><button class="botao pequeno" id="pesca-cozinhar" hidden><span data-px="t" data-s="2"></span></button><button class="botao pequeno" id="pesca-som" aria-pressed="false" hidden><span data-px="t" data-s="2"></span></button></div>
     <canvas id="pesca-album" role="img" hidden></canvas>
     <p class="so-leitor" id="pesca-fala" aria-live="polite"></p>
     <div id="pesca-fim" hidden>
@@ -212,7 +212,7 @@ main>section{position:relative}
 <script>
 const TEXTOS = {
   pt: {
-    sec_pescar: "Pescar aqui no site", pesca_t: "Experimente: pesque agora", pesca_p: "Uma amostra do Lago, aqui mesmo no navegador. São 6 peixes: quantos você consegue?", pesca_b: "Pescar agora", pesca_l: "Jogo de pesca. Segure a barra de espaço ou o dedo para jogar.", pesca_fim: "No jogo completo, são 676 peixes em 19 lugares, com casa, pets, moradores e mistérios.",
+    sec_pescar: "Pescar aqui no site", pesca_t: "Experimente: pesque agora", pesca_p: "Uma amostra do Lago, aqui mesmo no navegador. São 17 peixes, da manhã à madrugada, e uma fogueira para cozinhar o que você pescar. Quantos você consegue?", pesca_b: "Pescar agora", pesca_l: "Jogo de pesca. Segure a barra de espaço ou o dedo para jogar. A tecla C abre a fogueira.", pesca_fim: "No jogo completo, são 676 peixes em 19 lugares, com casa, pets, moradores e mistérios.",
     nome_lingua: "Português", html: "pt-BR",
     titulo: "Pesca Pixel: jogo de pesca aconchegante em pixel art",
     descricao: "Pesca Pixel é um jogo de pesca aconchegante em pixel art para iPhone, iPad, Android e PC. Compra única, sem anúncios, funciona sem internet.",
@@ -233,7 +233,7 @@ const TEXTOS = {
     duvidas: "Dúvidas ou sugestões:", privacidade: "Política de privacidade", ancora: "pt", gdabl: "Um jogo por GDABL"
   },
   en: {
-    sec_pescar: "Fish right here", pesca_t: "Try it: fish now", pesca_p: "A taste of the Lake, right here in your browser. There are 6 fish: how many can you catch?", pesca_b: "Fish now", pesca_l: "Fishing game. Hold the space bar or your finger to play.", pesca_fim: "The full game has 676 fish in 19 places, with a home, pets, villagers and mysteries.",
+    sec_pescar: "Fish right here", pesca_t: "Try it: fish now", pesca_p: "A taste of the Lake, right here in your browser. There are 17 fish from morning to late night, and a campfire to cook what you catch. How many can you get?", pesca_b: "Fish now", pesca_l: "Fishing game. Hold the space bar or your finger to play. The C key opens the campfire.", pesca_fim: "The full game has 676 fish in 19 places, with a home, pets, villagers and mysteries.",
     nome_lingua: "English", html: "en",
     titulo: "Pesca Pixel: a cozy pixel-art fishing game",
     descricao: "Pesca Pixel is a cozy pixel-art fishing game for iPhone, iPad, Android and PC. One-time purchase, no ads, works offline.",
@@ -254,7 +254,7 @@ const TEXTOS = {
     duvidas: "Questions or ideas:", privacidade: "Privacy policy", ancora: "en", gdabl: "A game by GDABL"
   },
   es: {
-    sec_pescar: "Pescar aquí en el sitio", pesca_t: "Pruébalo: pesca ahora", pesca_p: "Una muestra del Lago, aquí mismo en el navegador. Son 6 peces: ¿cuántos consigues?", pesca_b: "Pescar ahora", pesca_l: "Juego de pesca. Mantén la barra espaciadora o el dedo para jugar.", pesca_fim: "El juego completo tiene 676 peces en 19 lugares, con casa, mascotas, vecinos y misterios.",
+    sec_pescar: "Pescar aquí en el sitio", pesca_t: "Pruébalo: pesca ahora", pesca_p: "Una muestra del Lago, aquí mismo en el navegador. Son 17 peces, de la mañana a la madrugada, y una fogata para cocinar lo que pesques. ¿Cuántos consigues?", pesca_b: "Pescar ahora", pesca_l: "Juego de pesca. Mantén la barra espaciadora o el dedo para jugar. La tecla C abre la fogata.", pesca_fim: "El juego completo tiene 676 peces en 19 lugares, con casa, mascotas, vecinos y misterios.",
     nome_lingua: "Español", html: "es",
     titulo: "Pesca Pixel: un acogedor juego de pesca en pixel art",
     descricao: "Pesca Pixel es un acogedor juego de pesca en pixel art para iPhone, iPad, Android y PC. Compra única, sin anuncios, funciona sin internet.",
@@ -275,7 +275,7 @@ const TEXTOS = {
     duvidas: "Dudas o sugerencias:", privacidade: "Política de privacidad", ancora: "es", gdabl: "Un juego de GDABL"
   },
   fr: {
-    sec_pescar: "Pêcher ici sur le site", pesca_t: "Essaie : pêche maintenant", pesca_p: "Un avant-goût du Lac, ici même dans ton navigateur. Il y a 6 poissons : combien en auras-tu ?", pesca_b: "Pêcher maintenant", pesca_l: "Jeu de pêche. Maintiens la barre d'espace ou le doigt pour jouer.", pesca_fim: "Le jeu complet compte 676 poissons dans 19 lieux, avec une maison, des compagnons, des habitants et des mystères.",
+    sec_pescar: "Pêcher ici sur le site", pesca_t: "Essaie : pêche maintenant", pesca_p: "Un avant-goût du Lac, ici même dans ton navigateur. Il y a 17 poissons, du matin à la nuit, et un feu de camp pour cuisiner tes prises. Combien en auras-tu ?", pesca_b: "Pêcher maintenant", pesca_l: "Jeu de pêche. Maintiens la barre d'espace ou le doigt pour jouer. La touche C ouvre le feu de camp.", pesca_fim: "Le jeu complet compte 676 poissons dans 19 lieux, avec une maison, des compagnons, des habitants et des mystères.",
     nome_lingua: "Français", html: "fr",
     titulo: "Pesca Pixel : un jeu de pêche douillet en pixel art",
     descricao: "Pesca Pixel est un jeu de pêche douillet en pixel art pour iPhone, iPad, Android et PC. Achat unique, sans publicité, fonctionne hors ligne.",
@@ -369,7 +369,7 @@ const TEXTOS = {
   capa(); addEventListener('resize',capa);
   const traz=src=>new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); });
   document.getElementById('pesca-comecar').addEventListener('click',async e=>{ const b=e.currentTarget; if(b.disabled) return; b.disabled=true;
-    try{ if(!window.PESCA){ await traz('pesca/pecas.js'); await traz('pesca/pescar.js?v=2'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
+    try{ if(!window.PESCA){ await traz('pesca/pecas.js?v=3'); await traz('pesca/pescar.js?v=3'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
   aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();},120);});
 
 })();
