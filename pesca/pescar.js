@@ -260,7 +260,7 @@
     const hp = Math.round(BARRA * l.prog), qx = bx + 46; R(qx - 1, Y - 1, 6, 142, '#5a4a3a'); R(qx, Y, 4, 140, '#0e0604');
     for (let j = 0; j < hp; j++) { const u = j / BARRA, mix = (a, b, v) => a.map((c, i) => Math.round(c + (b[i] - c) * v)); const c = u < .5 ? mix([224, 64, 48], [240, 192, 64], u * 2) : mix([240, 192, 64], [88, 216, 88], u * 2 - 1); R(qx, B - 1 - j, 4, 1, `rgb(${c})`); }
     if (hp > 2) R(qx, B - hp, 4, 1, '#fff');
-    if (l.perf) { estrela(bx + 29, by - 1, 4, '#ffe040'); R(bx + 28, by - 2, 1, 1, '#fff8c0'); } else { if (l.quebra < 1) { const q = l.quebra; g.globalAlpha = 1 - q; estrela(bx + 29 - q * 8, by - 1 + q * q * 30, 3, '#999'); estrela(bx + 29 + q * 8, by - 1 + q * q * 30, 3, '#999'); g.globalAlpha = 1; } else estrela(bx + 29, by - 1, 4, '#5a4a40'); }
+    if (l.perf) { estrela(bx + 29, by + 1, 4, '#ffe040'); R(bx + 28, by, 1, 1, '#fff8c0'); } else { if (l.quebra < 1) { const q = l.quebra; g.globalAlpha = 1 - q; estrela(bx + 29 - q * 8, by + 1 + q * q * 30, 3, '#999'); estrela(bx + 29 + q * 8, by + 1 + q * q * 30, 3, '#999'); g.globalAlpha = 1; } else estrela(bx + 29, by + 1, 4, '#5a4a40'); }
     const mx = bx + 29, my = by + 177, an = l.t * (l.dentro ? 9 : 1.5), disco = (r, c) => { g.fillStyle = c; for (let y = -r; y <= r; y++) { const m = Math.floor(Math.sqrt(r * r - y * y + .5)); g.fillRect(mx - m, my + y, m * 2 + 1, 1); } };
     disco(7, '#140804'); disco(6, '#c8ccd4'); disco(5, '#9a9ca8'); for (let i = 0; i < 3; i++) for (let r = 1; r < 5; r++) R(mx + Math.cos(an + i * 2.094) * r, my + Math.sin(an + i * 2.094) * r, 1, 1, '#e8eaf0');
     R(mx - 1, my - 1, 3, 3, '#d8a848'); R(mx + Math.cos(an * 1.3) * 9, my + Math.sin(an * 1.3) * 9, 2, 2, '#d8a848');
