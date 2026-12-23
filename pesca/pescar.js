@@ -76,6 +76,7 @@
   }
   const R = (x, y, w, h, c, a) => { if (a !== undefined) g.globalAlpha = a; g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); if (a !== undefined) g.globalAlpha = 1; };
   function peca(n, x, y, w, h, ctx) { const o = P.onde[n]; if (o) (ctx || g).drawImage(pecas, o[0], o[1], o[2], o[3], Math.round(x), Math.round(y), w || o[2], h || o[3]); }
+  function desenhaPrato(id, x, y, z) { const o = P.onde['d_' + id], liso = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false; peca('d_' + id, x, y, o[2] * z, o[3] * z); g.imageSmoothingEnabled = liso; }   // ampliado sem borrar
   function letra(txt, x, y, cor, f, ctx, contorno) {
     const c = ctx || g, pinta = (cr, ox, oy) => { c.fillStyle = cr; let px = x; for (const ch of txt) { if (ch === ' ') { px += 4; continue; } const [dy, rows] = PX.glifo(f, ch);
       rows.forEach((r, ry) => { for (let rx = 0; rx < r.length; rx++) if (r[rx] === '#') c.fillRect(Math.round(px + rx + ox), Math.round(y + ry + dy + oy), f === 'b' ? 2 : 1, 1); }); px += PX.largCh(f, ch); } };
@@ -313,15 +314,15 @@
     R(4, 4, w, 14, '#1a1020', .55); const dia = hora >= 6 && hora < 19;
     if (dia) { R(8, 8, 5, 5, '#ffd84a'); R(9, 7, 3, 7, '#ffd84a'); R(7, 9, 7, 3, '#ffd84a'); } else ['.###', '##..', '#...', '#...', '##..', '.###'].forEach((l, j) => { for (let i = 0; i < 4; i++) if (l[i] === '#') R(8 + i, 7 + j, 1, 1, '#f2ecd0'); });
     letra(txt, 18, 6, '#fdf0d5', 't');
-    if (prato) { const o = P.onde['d_' + prato.id]; R(4, 20, o[2] + 26, 12, '#1a1020', .55); peca('d_' + prato.id, 6, 22); letra('x' + prato.usos, 9 + o[2], 21, '#ffe066', 't'); }
+    if (prato) { const o = P.onde['d_' + prato.id]; R(4, 20, o[2] + 26, o[3] + 4, '#1a1020', .55); desenhaPrato(prato.id, 6, 22, 1); letra('x' + prato.usos, 9 + o[2], 22 + Math.round(o[3] / 2) - 5, '#ffe066', 't'); }
   }
   function mostraFaixa() {
     if (faixa.t > 2.6) { faixa = null; return; } const a = faixa.t < .3 ? faixa.t / .3 : faixa.t > 2 ? (2.6 - faixa.t) / .6 : 1;
     g.globalAlpha = a;
     if (faixa.prato) {   // o prato pronto, grande, numa plaquinha escura (como os avisos do jogo)
-      const o = P.onde['d_' + faixa.prato], z = 4, bw = Math.max(PX.largura('b', faixa.txt), o[2] * z) + 20, bx = Math.round(W / 2 - bw / 2);
-      R(bx, 29, bw, 66, '#1a1020', .7); R(bx, 29, bw, 1, '#ffe066', .6); R(bx, 94, bw, 1, '#ffe066', .6);
-      peca('d_' + faixa.prato, Math.round(W / 2 - o[2] * z / 2), 54 - Math.round(Math.abs(Math.sin(faixa.t * 5)) * (faixa.t < 1 ? 3 : 0)), o[2] * z, o[3] * z);
+      const o = P.onde['d_' + faixa.prato], z = 3, bw = Math.max(PX.largura('b', faixa.txt), o[2] * z) + 20, bx = Math.round(W / 2 - bw / 2);
+      R(bx, 29, bw, 76, '#1a1020', .7); R(bx, 29, bw, 1, '#ffe066', .6); R(bx, 104, bw, 1, '#ffe066', .6);
+      desenhaPrato(faixa.prato, Math.round(W / 2 - o[2] * z / 2), 52 - Math.round(Math.abs(Math.sin(faixa.t * 5)) * (faixa.t < 1 ? 3 : 0)), z);
     }
     meio(faixa.txt, 36, '#ffe066', 'b', '#1a1020');
     g.globalAlpha = 1;
@@ -351,9 +352,9 @@
     let yy = y + 19 + meio(t().balde.replace('{0}', noBalde()), y + 19, '#f2d9a8', 't', '#2a160a', cx, larg - 12) * 12;
     cozinha.rows = [];
     PRATOS.forEach((pr, i) => {
-      const pode = podeFazer(pr), z = estreito() ? 2 : 3, tx = x + 12 + 14 * z, tw = larg - 22 - 14 * z, ef = estreito() && i !== cozinha.sel ? [] : linhas('t', t().pratos[pr.id][1], tw), pede = linhas('t', t().precisa.replace('{0}', Object.entries(pr.pede).map(([r, q]) => ingrediente(r, q)).join(', ')), tw), rh = 18 + (ef.length + pede.length) * 12;
+      const pode = podeFazer(pr), z = estreito() ? 1 : 2, tx = x + 12 + 20 * z, tw = larg - 22 - 20 * z, ef = estreito() && i !== cozinha.sel ? [] : linhas('t', t().pratos[pr.id][1], tw), pede = linhas('t', t().precisa.replace('{0}', Object.entries(pr.pede).map(([r, q]) => ingrediente(r, q)).join(', ')), tw), rh = Math.max(18 + (ef.length + pede.length) * 12, 16 * z + 8);
       const sel = i === cozinha.sel; R(x + 5, yy, larg - 10, rh, sel ? '#ffe066' : '#6e3f20'); R(x + 6, yy + 1, larg - 12, rh - 2, pode ? '#7d4a26' : '#6a4632');
-      const o = P.onde['d_' + pr.id]; peca('d_' + pr.id, x + 9, yy + Math.max(4, Math.round(rh / 2 - o[3] * z / 2)), o[2] * z, o[3] * z);
+      const o = P.onde['d_' + pr.id]; desenhaPrato(pr.id, x + 8, yy + Math.max(4, Math.round(rh / 2 - o[3] * z / 2)), z);
       letra(t().pratos[pr.id][0], tx, yy + 4, pode ? '#fdf0d5' : '#d8c4a0', 'b', g, '#2a160a');
       ef.forEach((l, k) => letra(l, tx, yy + 17 + k * 12, '#f2d9a8', 't', g, '#2a160a'));
       pede.forEach((l, k) => letra(l, tx, yy + 17 + (ef.length + k) * 12, pode ? '#9af08a' : '#f0a080', 't', g, '#2a160a'));
@@ -405,7 +406,7 @@
   const carrega = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   window.PESCA = { // chamado pelo botão do site
     async comeca() {
-      [cena, pecas] = await Promise.all([carrega('pesca/cena.png?v=3'), carrega('pesca/pecas.png?v=3')]); pronto = rodando = true; comecar.hidden = true; btSom.hidden = false; btFogo.hidden = false; al.hidden = false; cv.parentElement.classList.add('jogando');
+      [cena, pecas] = await Promise.all([carrega('pesca/cena.png?v=3'), carrega('pesca/pecas.png?v=4')]); pronto = rodando = true; comecar.hidden = true; btSom.hidden = false; btFogo.hidden = false; al.hidden = false; cv.parentElement.classList.add('jogando');
       mx = mistura(); mede(); rotuloSom(); rotuloFogo(); fala.textContent = t().segure; cv.focus({ preventScroll: true }); new ResizeObserver(() => { if (cv.parentElement.clientWidth !== larguraCaixa) mede(); }).observe(cv.parentElement); ant = performance.now(); requestAnimationFrame(quadroA);
     },
     lingua() { if (!pronto) return; rotuloSom(); rotuloFogo(); desenhaAlbum(); if (!fim.hidden) convite(); },

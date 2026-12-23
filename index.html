@@ -369,7 +369,7 @@ const TEXTOS = {
   capa(); addEventListener('resize',capa);
   const traz=src=>new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); });
   document.getElementById('pesca-comecar').addEventListener('click',async e=>{ const b=e.currentTarget; if(b.disabled) return; b.disabled=true;
-    try{ if(!window.PESCA){ await traz('pesca/pecas.js?v=3'); await traz('pesca/pescar.js?v=3'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
+    try{ if(!window.PESCA){ await traz('pesca/pecas.js?v=4'); await traz('pesca/pescar.js?v=4'); } await PESCA.comeca(); }catch(_){ b.disabled=false; } });
   aplica(escolheLingua()); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{tudo();},120);});
 
 })();
